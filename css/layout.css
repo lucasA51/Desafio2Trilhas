@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Layout: coluna do formulário + painel ilustrado
-   ========================================================================== */
-
+/* Layout: coluna do formulário + painel ilustrado */
 .pagina {
   display: grid;
   grid-template-columns: 656px 1fr;
@@ -9,7 +6,6 @@
 }
 
 /* Coluna do formulário --------------------------------------------------- */
-
 .conteudo {
   display: flex;
   flex-direction: column;
@@ -41,8 +37,7 @@
   gap: var(--spacing-12);
 }
 
-/* Seção de campos. A legenda flutuante vira um item comum do flex,
-   então o gap também vale entre ela e o primeiro campo. */
+/* Seção de campos -------------------------------------------------------- */
 .secao {
   display: flex;
   flex-direction: column;
@@ -70,7 +65,6 @@
   background-color: var(--brand-blue);
 }
 
-/* O painel fica parado enquanto o formulário rola */
 .painel__conteudo {
   position: sticky;
   top: 0;
@@ -83,14 +77,13 @@
   padding: var(--spacing-16) var(--spacing-6);
 }
 
-/* Até 500px, mas encolhe se faltar largura ou altura na tela */
 .painel__ilustracao {
   width: min(500px, 100%, 100vh - 280px);
 }
 
 /* Responsividade --------------------------------------------------------- */
 
-/* Tablets: uma coluna, com o painel em cima do formulário */
+/* Tablets */
 @media (max-width: 1023px) {
   .pagina {
     grid-template-columns: 1fr;

@@ -1,9 +1,6 @@
-/* ==========================================================================
-   Componentes: checkbox de termos e botões
-   ========================================================================== */
+/* Componentes: checkbox de termos e botões */
 
 /* Checkbox de termos ----------------------------------------------------- */
-
 .termos {
   display: flex;
   align-items: flex-start;
