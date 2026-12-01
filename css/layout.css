@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Layout: coluna do formulário + painel ilustrado
+   ========================================================================== */
+
+.pagina {
+  display: grid;
+  grid-template-columns: 656px 1fr;
+  min-height: 100vh;
+}
+
+/* Coluna do formulário --------------------------------------------------- */
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  background-color: var(--surface-primary);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.cabecalho__titulo {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.cabecalho__descricao {
+  color: var(--text-secondary);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+/* Seção de campos. A legenda flutuante vira um item comum do flex,
+   então o gap também vale entre ela e o primeiro campo. */
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.secao__titulo {
+  float: left;
+  width: 100%;
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  padding-top: var(--spacing-4);
+}
+
+/* Painel ilustrado ------------------------------------------------------- */
+
+.painel {
+  background-color: var(--brand-blue);
+}
+
+/* O painel fica parado enquanto o formulário rola */
+.painel__conteudo {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 71px; /* distância entre a ilustração e o logo no Figma */
+  min-height: 100vh;
+  padding: var(--spacing-16) var(--spacing-6);
+}
+
+/* Até 500px, mas encolhe se faltar largura ou altura na tela */
+.painel__ilustracao {
+  width: min(500px, 100%, 100vh - 280px);
+}
