@@ -87,3 +87,61 @@
 .painel__ilustracao {
   width: min(500px, 100%, 100vh - 280px);
 }
+
+/* Responsividade --------------------------------------------------------- */
+
+/* Tablets: uma coluna, com o painel em cima do formulário */
+@media (max-width: 1023px) {
+  .pagina {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .painel {
+    order: -1;
+  }
+
+  .painel__conteudo {
+    position: static;
+    min-height: auto;
+    gap: var(--spacing-8);
+    padding: var(--spacing-12) var(--spacing-6);
+  }
+
+  .painel__ilustracao {
+    width: min(320px, 100%);
+  }
+
+  .conteudo {
+    width: 100%;
+    max-width: 656px;
+    margin-inline: auto;
+    padding: var(--spacing-12) var(--spacing-6);
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .painel__conteudo {
+    gap: var(--spacing-6);
+    padding: var(--spacing-8) var(--spacing-4);
+  }
+
+  .painel__ilustracao {
+    width: min(200px, 100%);
+  }
+
+  .conteudo,
+  .formulario {
+    gap: var(--spacing-8);
+  }
+
+  .conteudo {
+    padding: var(--spacing-8) var(--spacing-4);
+  }
+
+  /* Botões em largura total, com a ação principal em cima */
+  .acoes {
+    flex-direction: column-reverse;
+  }
+}
