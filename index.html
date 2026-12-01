@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulário de inscrição no Programa Trilhas.">
+  <title>Formulário de inscrição | Programa Trilhas</title>
+</head>
+<body>
+  <div class="pagina">
+    <main class="conteudo">
+      <header class="cabecalho">
+        <h1 class="cabecalho__titulo">Formulário de inscrição</h1>
+        <p class="cabecalho__descricao">Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+      </header>
+
+      <form class="formulario" id="formulario-inscricao">
+        <fieldset class="secao">
+          <legend class="secao__titulo">Informações do participante</legend>
+
+          <!--
+            Passo 2 (Pessoa B): campos do participante, nesta ordem:
+            Nome completo, Data de nascimento, CPF, Sexo, E-mail e Telefone.
+          -->
+        </fieldset>
+
+        <div class="termos">
+          <input class="termos__checkbox" type="checkbox" id="termos" name="termos">
+          <label class="termos__texto" for="termos">
+            Declaro que li e concordo com os
+            <a class="termos__link" href="#">Termos e Condições</a>
+            e com a
+            <a class="termos__link" href="#">Política de Privacidade</a>.
+          </label>
+        </div>
+
+        <div class="acoes">
+          <button class="botao botao--secundario" type="button">Cancelar</button>
+          <button class="botao botao--primario" type="submit">Fazer inscrição</button>
+        </div>
+      </form>
+    </main>
+
+    <aside class="painel">
+      <div class="painel__conteudo">
+        <img class="painel__ilustracao" src="assets/images/ilustracao.svg" alt="" width="500" height="500">
+        <img class="painel__logo" src="assets/images/logo-trilhas-inova.svg" alt="Programa Trilhas e Inova Maranhão" width="212" height="26">
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
