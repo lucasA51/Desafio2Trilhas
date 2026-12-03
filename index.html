@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Desafio</title>
+</head>
+<body>
+    <div class="container"> 
+        <div class="form">
+            <div class="title">
+                <h1>Formulário de Inscrição</h1>
+            </div>
+
+            <div class="input_group">
+
+                <div class="input_box">
+                    <label for="gen">Gênero</label>
+                    <!-- Campo de seleção para o gênero -->
+                    <select id="gen" name="gen" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="feminino">Feminino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="nao-binario">Não-binário</option>
+                        <option value="outro">Outro</option>
+                        <option value="nao-informar">Prefiro não informar</option>
+                    </select>
+                </div>
+
+                <div class="input_box">
+                    <label for="tel">Telefone</label>
+                    <input type="tel" name="tel" id="tel" placeholder="(00) 0 0000-0000" required>
+                </div>
+
+                <div class="input_box">
+                    <label for="email">E-mail</label>
+                    <input type="email" name="email" id="email" placeholder="name@example.com" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form_img"> 
+            <img src="img/#" alt="">
+        </div>
+    </div>    
+        
+    <script src="js/script.js"></script>
+</body>
+</html>
