@@ -32,11 +32,56 @@
           </p>
         </header>
 
-        <form class="formulario" id="formulario-inscricao">
+        <form class="formulario" id="formulario-inscricao" novalidate>
           <fieldset class="secao">
             <legend class="secao__titulo">Informações do participante</legend>
 
-            <!-- campos do participante, nesta ordem: Nome completo, Data de nascimento, CPF, Sexo, E-mail e Telefone. -->
+            <!-- campos do participante -->
+
+            <div class="campo">
+              <label class="campo__rotulo" for="nome">Nome completo</label>
+              <input
+                class="campo__entrada"
+                type="text"
+                id="nome"
+                name="nome"
+                autocomplete="name"
+                placeholder="Maria Silva"
+              />
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="data-nascimento"
+                >Data de nascimento</label
+              >
+              <input
+                class="campo__entrada"
+                type="text"
+                id="data-nascimento"
+                name="data-nascimento"
+                inputmode="numeric"
+                autocomplete="bday"
+                placeholder="dd/mm/aaaa"
+                maxlength="10"
+                aria-describedby="data-nascimento-erro"
+              />
+              <p class="campo__erro" id="data-nascimento-erro" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="cpf">CPF</label>
+              <input
+                class="campo__entrada"
+                type="text"
+                id="cpf"
+                name="cpf"
+                inputmode="numeric"
+                placeholder="000.000.000-00"
+                maxlength="14"
+                aria-describedby="cpf-erro"
+              />
+              <p class="campo__erro" id="cpf-erro" hidden></p>
+            </div>
 
             <div class="input_box">
               <label for="gen">Gênero</label>
@@ -121,5 +166,6 @@
     </div>
 
     <script src="js/script.js"></script>
+    <script src="js/validacao.js"></script>
   </body>
 </html>
