@@ -1,50 +1,125 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <title>Desafio</title>
-</head>
-<body>
-    <div class="container"> 
-        <div class="form">
-            <div class="title">
-                <h1>Formulário de Inscrição</h1>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Formulário de inscrição no Programa Trilhas."
+    />
+    <title>Formulário de inscrição | Programa Trilhas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <main class="conteudo">
+        <header class="cabecalho">
+          <h1 class="cabecalho__titulo">Formulário de inscrição</h1>
+          <p class="cabecalho__descricao">
+            Preencha os dados abaixo para fazer sua inscrição no Programa
+            Trilhas.
+          </p>
+        </header>
+
+        <form class="formulario" id="formulario-inscricao">
+          <fieldset class="secao">
+            <legend class="secao__titulo">Informações do participante</legend>
+
+            <!-- campos do participante, nesta ordem: Nome completo, Data de nascimento, CPF, Sexo, E-mail e Telefone. -->
+
+            <div class="input_box">
+              <label for="gen">Gênero</label>
+              <!-- Campo de seleção para o gênero -->
+              <select id="gen" name="gen" required>
+                <option value="" disabled selected>Selecione uma opção</option>
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+                <option value="nao-binario">Não-binário</option>
+                <option value="outro">Outro</option>
+                <option value="nao-informar">Prefiro não informar</option>
+              </select>
             </div>
 
-            <div class="input_group">
-
-                <div class="input_box">
-                    <label for="gen">Gênero</label>
-                    <!-- Campo de seleção para o gênero -->
-                    <select id="gen" name="gen" required>
-                        <option value="" disabled selected>Selecione uma opção</option>
-                        <option value="feminino">Feminino</option>
-                        <option value="masculino">Masculino</option>
-                        <option value="nao-binario">Não-binário</option>
-                        <option value="outro">Outro</option>
-                        <option value="nao-informar">Prefiro não informar</option>
-                    </select>
-                </div>
-
-                <div class="input_box">
-                    <label for="tel">Telefone</label>
-                    <input type="tel" name="tel" id="tel" placeholder="(00) 0 0000-0000" required>
-                </div>
-
-                <div class="input_box">
-                    <label for="email">E-mail</label>
-                    <input type="email" name="email" id="email" placeholder="name@example.com" required>
-                </div>
+            <div class="input_box">
+              <label for="email">E-mail</label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="name@example.com"
+                required
+              />
             </div>
-        </div>
 
-        <div class="form_img"> 
-            <img src="img/#" alt="">
+            <div class="input_box">
+              <label for="tel">Telefone</label>
+              <input
+                type="tel"
+                name="tel"
+                id="tel"
+                placeholder="(00) 0 0000-0000"
+                required
+              />
+            </div>
+          </fieldset>
+
+          <div class="termos">
+            <input
+              class="termos__checkbox"
+              type="checkbox"
+              id="termos"
+              name="termos"
+            />
+            <label class="termos__texto" for="termos">
+              Declaro que li e concordo com os
+              <a class="termos__link" href="#">Termos e Condições</a>
+              e com a
+              <a class="termos__link" href="#">Política de Privacidade</a>.
+            </label>
+          </div>
+
+          <div class="acoes">
+            <button class="botao botao--secundario" type="button">
+              Cancelar
+            </button>
+            <button class="botao botao--primario" type="submit">
+              Fazer inscrição
+            </button>
+          </div>
+        </form>
+      </main>
+
+      <aside class="painel">
+        <div class="painel__conteudo">
+          <img
+            class="painel__ilustracao"
+            src="assets/images/ilustracao.svg"
+            alt=""
+            width="500"
+            height="500"
+          />
+          <img
+            class="painel__logo"
+            src="assets/images/logo-trilhas-inova.svg"
+            alt="Programa Trilhas e Inova Maranhão"
+            width="212"
+            height="26"
+          />
         </div>
-    </div>    
-        
+      </aside>
+    </div>
+
     <script src="js/script.js"></script>
-</body>
+  </body>
 </html>

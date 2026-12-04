@@ -1,0 +1,86 @@
+/* Componentes: checkbox de termos e botões */
+
+/* Checkbox de termos ----------------------------------------------------- */
+.termos {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+}
+
+/* Checkbox personalizado: desmarcado usa o ícone do Figma */
+.termos__checkbox {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 6px;
+  background: url("../assets/icons/checkbox.svg") center / 24px 24px no-repeat;
+  cursor: pointer;
+}
+
+/* Marcado: o estado não existe no Figma, então segue a cor da marca */
+.termos__checkbox:checked::before {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 6px;
+  background-color: var(--brand-dark);
+}
+
+.termos__checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--surface-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.termos__texto {
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.termos__link {
+  font-weight: var(--font-medium);
+  color: var(--text-highlight);
+  text-decoration: none;
+}
+
+.termos__link:hover {
+  text-decoration: underline;
+}
+
+/* Botões ----------------------------------------------------------------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  /* No Figma a borda fica por dentro do botão, por isso o -1px */
+  padding: calc(var(--spacing-3) - 1px) calc(var(--spacing-6) - 1px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  text-align: center;
+  cursor: pointer;
+}
+
+.botao--primario {
+  border-color: var(--brand-dark);
+  background-color: var(--brand-dark);
+  color: var(--surface-primary);
+}
+
+.botao--secundario {
+  border-color: var(--text-highlight);
+  background-color: var(--surface-primary);
+  color: var(--text-highlight);
+}
