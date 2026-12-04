@@ -24,9 +24,9 @@ Nos próximos passos entram `css/form.css` (campos do formulário) e `js/validac
 
 ## Divisão do trabalho
 
-| Quem | Responsável por |
-| --- | --- |
-| Pessoa A | Estrutura, layout, painel, checkbox e botões. Validação de CPF e Telefone. |
+| Quem     | Responsável por                                                                   |
+| -------- | --------------------------------------------------------------------------------- |
+| Pessoa A | Estrutura, layout, painel, checkbox e botões. Validação de CPF e Telefone.        |
 | Pessoa B | Campos do formulário e estados de erro. Validação de Data de nascimento e E-mail. |
 
 ## Convenções
