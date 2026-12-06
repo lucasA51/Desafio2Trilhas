@@ -256,3 +256,33 @@ formulario.addEventListener("submit", (evento) => {
     camposComErro[0].campo.focus();
   }
 });
+
+// Permite navegar entre os campos usando as setas para cima e para baixo
+const elementosNavegaveis = Array.from(
+  formulario.querySelectorAll("input:not([type='hidden']):not([tabindex='-1']), select, button")
+);
+
+elementosNavegaveis.forEach((elemento, index) => {
+  elemento.addEventListener("keydown", (e) => {
+    const proximo = elementosNavegaveis[index + 1];
+    const anterior = elementosNavegaveis[index - 1];
+
+    // Se estiver no Gênero, 'Enter' avança para o próximo campo
+    if (elemento.tagName === "SELECT") {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (proximo) proximo.focus();
+      }
+      return; 
+    }
+
+    // Nos outros campos, setas ↑ e ↓ pulam de campo em campo
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (proximo) proximo.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (anterior) anterior.focus();
+    }
+  });
+});
