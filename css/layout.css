@@ -61,8 +61,12 @@
 
 .campo {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     margin-bottom: 5px;
+    position: relative;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .campo label {
@@ -70,8 +74,7 @@
     flex-shrink: 0;
 }
 
-.campo input,
-.campo select {
+.campo input,.campo select {
     width: 260px;
     box-sizing: border-box;
     padding: 6px;
@@ -103,8 +106,15 @@
 .campo__erro {
   color: #d93025;
   font-size: 0.875rem;
-  margin-top: 4px;
+  flex-basis: calc(100% - 230px);
+  margin: 0 0 0 190px;
+  box-sizing: border-box;
 }
+
+.campo__erro[hidden] {
+    display: none !important;
+}
+
 
 /* Borda do campo vermelha quando da erro */
 .campo__entrada[aria-invalid="true"] {
@@ -126,14 +136,26 @@
 }
 
 /* Calendário */
+
+.data-container {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+}
+.data-container .campo__entrada {
+    width: 100%;
+    box-sizing: border-box;
+}
 #seletor-calendario {
     position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     opacity: 0;
     pointer-events: none;
-    width: 1px;
-    height: 1px;
+    z-index: 1000;
 }
-
 /* Responsividade --------------------------------------------------------- */
 
 /* Tablets */
@@ -164,7 +186,6 @@
     margin-inline: auto;
     padding: var(--spacing-12) var(--spacing-6);
   }
-
   
 }
 
@@ -193,16 +214,35 @@
     flex-direction: column-reverse;
   }
 
-  .campo input,
-    .campo select {
-        width: 100%;
-        max-width: 250px;
-        font-size: 14px;
-        padding: 5px;
-    }
-
-    .campo label {
-        width: 150px;
-        font-size: 14px;
-    }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    font-size: 14px;
+    margin: 0 auto 5px auto;
+    gap: 3px;
+  }
+  
+  .campo label {
+    width: 100%;
+  }
+  
+  .campo input, .campo select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .campo__erro {
+    margin: 0;
+    width: 100%;
+    flex-basis: 100%;
+  }
+  
+  .data-container {
+    width: 100%;
+    max-width: 100%;
+    flex-shrink: 1;
+  }
 }

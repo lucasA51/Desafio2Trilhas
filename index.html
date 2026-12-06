@@ -53,23 +53,19 @@
 
 
             <div class="campo">
-              <label class="campo__rotulo" for="data-nascimento"
-                >Data de Nascimento:</label
-              >
-              <input
-                class="campo__entrada"
-                type="text"
-                id="data-nascimento"
-                name="data-nascimento"
-                inputmode="numeric"
-                autocomplete="bday"
-                placeholder="dd/mm/aaaa"
-                maxlength="10"
-                aria-describedby="data-nascimento-erro"
-              />
+              <label class="campo__rotulo" for="data-nascimento">
+                Data de Nascimento:
+              </label>
 
-            <!-- Seletor de calendário invisível -->
-            <input type="date" id="seletor-calendario" tabindex="-1" />
+              <div class="data-container">
+
+                <input class="campo__entrada" type="text" id="data-nascimento" name="data-nascimento" inputmode="numeric"
+                autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" aria-describedby="data-nascimento-erro" />
+
+                <!-- Calendário invisível -->
+
+                <input type="date" id="seletor-calendario" tabindex="-1" />
+              </div>
 
               <p class="campo__erro" id="data-nascimento-erro" hidden></p>
             </div>
