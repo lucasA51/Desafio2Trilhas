@@ -9,7 +9,7 @@
 .conteudo {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-12);
+  gap: var(--spacing-6);
   padding: var(--spacing-16);
   background-color: var(--surface-primary);
 }
@@ -80,6 +80,34 @@
 .painel__ilustracao {
   width: min(500px, 100%, 100vh - 280px);
 }
+
+/* Mensagem de erro vermelho */
+.campo__erro {
+  color: #d93025;
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+/* Borda do campo vermelha quando da erro */
+.campo__entrada[aria-invalid="true"] {
+  border-color: #d93025;
+  outline-color: #d93025;
+}
+
+/* Cor quando clica no campo */
+.campo__entrada:focus {
+  border: 2px solid #2563eb;
+  outline: none;
+}
+
+/* Cor vermelha apenas quando o campo estiver com erro */
+.campo__entrada[aria-invalid="true"],
+.campo__entrada[aria-invalid="true"]:focus {
+  border: 2px solid #d93025;
+  outline: none;
+}
+
+
 
 /* Responsividade --------------------------------------------------------- */
 

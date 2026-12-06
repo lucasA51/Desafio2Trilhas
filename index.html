@@ -47,6 +47,7 @@
                 name="nome"
                 autocomplete="name"
                 placeholder="Maria Silva"
+                autofocus
               />
             </div>
 
@@ -65,8 +66,13 @@
                 maxlength="10"
                 aria-describedby="data-nascimento-erro"
               />
+            <!-- Seletor de calendário invisível -->
+            <input type="date" id="seletor-calendario"
+              style="position: absolute; opacity: 0; pointer-events: none; bottom: 20px; left: 380px;" tabindex="-1" />
+
               <p class="campo__erro" id="data-nascimento-erro" hidden></p>
             </div>
+
 
             <div class="campo">
               <label class="campo__rotulo" for="cpf">CPF</label>
@@ -83,10 +89,11 @@
               <p class="campo__erro" id="cpf-erro" hidden></p>
             </div>
 
-            <div class="input_box">
-              <label for="gen">Gênero</label>
-              <!-- Campo de seleção para o gênero -->
-              <select id="gen" name="gen" required>
+
+
+            <div class="campo">
+              <label class="campo__rotulo" for="genero">Gênero</label>
+              <select class="campo__entrada" id="genero" name="genero" aria-describedby="genero-erro" style="cursor: pointer;" required>
                 <option value="" disabled selected>Selecione uma opção</option>
                 <option value="feminino">Feminino</option>
                 <option value="masculino">Masculino</option>
@@ -94,29 +101,25 @@
                 <option value="outro">Outro</option>
                 <option value="nao-informar">Prefiro não informar</option>
               </select>
+              <p class="campo__erro" id="genero-erro" hidden></p>
             </div>
 
-            <div class="input_box">
-              <label for="email">E-mail</label>
-              <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="name@example.com"
-                required
-              />
+            <div class="campo">
+              <label class="campo__rotulo" for="email">E-mail</label>
+              <input class="campo__entrada" type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com"
+                aria-describedby="email-erro" required />
+              <p class="campo__erro" id="email-erro" hidden></p>
             </div>
 
-            <div class="input_box">
-              <label for="tel">Telefone</label>
-              <input
-                type="tel"
-                name="tel"
-                id="tel"
-                placeholder="(00) 0 0000-0000"
-                required
-              />
+
+            <div class="campo">
+              <label class="campo__rotulo" for="telefone">Telefone</label>
+              <input class="campo__entrada" type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(00) 0 0000-0000"
+                aria-describedby="telefone-erro" required />
+              <p class="campo__erro" id="telefone-erro" hidden></p>
             </div>
+
+
           </fieldset>
 
           <div class="termos">

@@ -3,6 +3,68 @@
 const formulario = document.getElementById("formulario-inscricao");
 const campoDataNascimento = document.getElementById("data-nascimento");
 const campoCpf = document.getElementById("cpf");
+const campoGenero = document.getElementById("genero");
+const campoEmail = document.getElementById("email");
+const campoTelefone = document.getElementById("telefone");
+
+// Validação de número de telefone
+campoTelefone.addEventListener("input", (e) => {
+  let valor = e.target.value
+    .replace(/\D/g, "")
+    .slice(0, 11); 
+
+  valor = valor.replace(/^(\d{2})(\d)/g, "($1) $2");
+  valor = valor.replace(/(\d)(\d{4})$/, "$1-$2");
+
+  e.target.value = valor;
+});
+
+// cpf
+campoCpf.addEventListener("input", (e) => {
+  let valor = e.target.value
+    .replace(/\D/g, "")
+    .slice(0, 11);
+
+  valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+  valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+  valor = valor.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+  e.target.value = valor;
+});
+
+// data nascimento
+campoDataNascimento.addEventListener("input", (e) => {
+  let valor = e.target.value
+    .replace(/\D/g, "")
+    .slice(0, 8);
+
+  if (valor.length >= 5) {
+    valor = valor.replace(/(\d{2})(\d{2})(\d{1,4})/, "$1/$2/$3");
+  } else if (valor.length >= 3) {
+    valor = valor.replace(/(\d{2})(\d{1,2})/, "$1/$2");
+  }
+
+  e.target.value = valor;
+});
+
+// Calendário
+const seletorCalendario = document.getElementById("seletor-calendario");
+
+campoDataNascimento.addEventListener("click", () => {
+  if (seletorCalendario.showPicker) {
+    seletorCalendario.showPicker();
+  }
+});
+
+seletorCalendario.addEventListener("change", (e) => {
+  if (e.target.value) {
+    const [ano, mes, dia] = e.target.value.split("-");
+    campoDataNascimento.value = `${dia}/${mes}/${ano}`;
+ 
+    campoDataNascimento.dispatchEvent(new Event("input"));
+  }
+});
+
 
 /* Mensagens de erro */
 function mostrarErro(campo, mensagem) {
@@ -108,11 +170,48 @@ function erroCpf(valor) {
   return "";
 }
 
+/* Gênero */
+function erroGenero(valor) {
+  if (valor === "") {
+    return "Selecione uma opção de gênero.";
+  }
+  return "";
+}
+
+/* E-mail */
+function erroEmail(valor) {
+  if (valor === "") {
+    return "Informe o e-mail.";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) {
+    return "Digite um e-mail válido.";
+  }
+  return "";
+}
+
+/* Telefone */
+function erroTelefone(valor) {
+  if (valor === "") {
+    return "Informe o telefone.";
+  }
+  if (/[^\d()\-\s+]/.test(valor)) {
+    return "O telefone deve ter apenas números.";
+  }
+  const numeros = valor.replace(/\D/g, "");
+  if (numeros.length < 10 || numeros.length > 11) {
+    return "O telefone precisa ter 10 ou 11 números (com DDD).";
+  }
+  return "";
+}
+
 /* Ligando as regras aos campos */
 
 const regras = [
   { campo: campoDataNascimento, validar: erroDataNascimento },
   { campo: campoCpf, validar: erroCpf },
+  { campo: campoGenero, validar: erroGenero },
+  { campo: campoEmail, validar: erroEmail },
+  { campo: campoTelefone, validar: erroTelefone },
 ];
 
 function validarCampo(regra) {
@@ -130,7 +229,7 @@ regras.forEach((regra) => {
   regra.campo.addEventListener("blur", () => {
     if (regra.campo.value.trim() !== "") {
       validarCampo(regra);
-    }
+    }   
   });
 
   // Sinaliza valor invalido
@@ -139,6 +238,14 @@ regras.forEach((regra) => {
       validarCampo(regra);
     }
   });
+
+    // Limpa erro do select ao mudar opção
+  if (regra.campo.tagName === "SELECT") {
+    regra.campo.addEventListener("change", () => {
+      validarCampo(regra);
+    });
+  }
+
 });
 
 // Verifica preecnhimento de todos os campos
