@@ -59,6 +59,24 @@
   padding-top: var(--spacing-4);
 }
 
+.campo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.campo label {
+    width: 185px;
+    flex-shrink: 0;
+}
+
+.campo input,
+.campo select {
+    width: 260px;
+    box-sizing: border-box;
+    padding: 6px;
+}
+
 /* Painel ilustrado ------------------------------------------------------- */
 
 .painel {
@@ -107,7 +125,14 @@
   outline: none;
 }
 
-
+/* Calendário */
+#seletor-calendario {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+}
 
 /* Responsividade --------------------------------------------------------- */
 
@@ -139,6 +164,8 @@
     margin-inline: auto;
     padding: var(--spacing-12) var(--spacing-6);
   }
+
+  
 }
 
 /* Celulares */
@@ -165,4 +192,17 @@
   .acoes {
     flex-direction: column-reverse;
   }
+
+  .campo input,
+    .campo select {
+        width: 100%;
+        max-width: 250px;
+        font-size: 14px;
+        padding: 5px;
+    }
+
+    .campo label {
+        width: 150px;
+        font-size: 14px;
+    }
 }

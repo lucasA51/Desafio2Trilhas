@@ -1,6 +1,7 @@
 /* Validação dos campos Data de nascimento e CPF */
 
 const formulario = document.getElementById("formulario-inscricao");
+const campoNome = document.getElementById("nome");
 const campoDataNascimento = document.getElementById("data-nascimento");
 const campoCpf = document.getElementById("cpf");
 const campoGenero = document.getElementById("genero");
@@ -140,6 +141,14 @@ function calcularDigitoCpf(numeros) {
 }
 
 // Validação campo vazio
+
+function erroNome(valor) {
+  if (valor === "") {
+    return "Digite seu nome.";
+  }
+  return "";
+  }
+
 function erroCpf(valor) {
   if (valor === "") {
     return "Informe o CPF.";
@@ -207,6 +216,7 @@ function erroTelefone(valor) {
 /* Ligando as regras aos campos */
 
 const regras = [
+  { campo: campoNome, validar: erroNome },
   { campo: campoDataNascimento, validar: erroDataNascimento },
   { campo: campoCpf, validar: erroCpf },
   { campo: campoGenero, validar: erroGenero },
@@ -276,7 +286,7 @@ elementosNavegaveis.forEach((elemento, index) => {
       return; 
     }
 
-    // Nos outros campos, setas ↑ e ↓ pulam de campo em campo
+    // Nos outros campos, setas pulam de campo em campo
     if (e.key === "ArrowDown") {
       e.preventDefault();
       if (proximo) proximo.focus();

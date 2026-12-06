@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <div class="pagina">
@@ -39,7 +38,7 @@
             <!-- campos do participante -->
 
             <div class="campo">
-              <label class="campo__rotulo" for="nome">Nome completo</label>
+              <label class="campo__rotulo" for="nome">Nome Completo:</label>
               <input
                 class="campo__entrada"
                 type="text"
@@ -49,11 +48,13 @@
                 placeholder="Maria Silva"
                 autofocus
               />
+              <p class="campo__erro" id="nome-erro" hidden></p>
             </div>
+
 
             <div class="campo">
               <label class="campo__rotulo" for="data-nascimento"
-                >Data de nascimento</label
+                >Data de Nascimento:</label
               >
               <input
                 class="campo__entrada"
@@ -66,16 +67,16 @@
                 maxlength="10"
                 aria-describedby="data-nascimento-erro"
               />
+
             <!-- Seletor de calendário invisível -->
-            <input type="date" id="seletor-calendario"
-              style="position: absolute; opacity: 0; pointer-events: none; bottom: 20px; left: 380px;" tabindex="-1" />
+            <input type="date" id="seletor-calendario" tabindex="-1" />
 
               <p class="campo__erro" id="data-nascimento-erro" hidden></p>
             </div>
 
 
             <div class="campo">
-              <label class="campo__rotulo" for="cpf">CPF</label>
+              <label class="campo__rotulo" for="cpf">CPF:</label>
               <input
                 class="campo__entrada"
                 type="text"
@@ -90,9 +91,8 @@
             </div>
 
 
-
             <div class="campo">
-              <label class="campo__rotulo" for="genero">Gênero</label>
+              <label class="campo__rotulo" for="genero">Gênero:</label>
               <select class="campo__entrada" id="genero" name="genero" aria-describedby="genero-erro" style="cursor: pointer;" required>
                 <option value="" disabled selected>Selecione uma opção</option>
                 <option value="feminino">Feminino</option>
@@ -104,8 +104,9 @@
               <p class="campo__erro" id="genero-erro" hidden></p>
             </div>
 
+
             <div class="campo">
-              <label class="campo__rotulo" for="email">E-mail</label>
+              <label class="campo__rotulo" for="email">E-mail:</label>
               <input class="campo__entrada" type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com"
                 aria-describedby="email-erro" required />
               <p class="campo__erro" id="email-erro" hidden></p>
@@ -113,7 +114,7 @@
 
 
             <div class="campo">
-              <label class="campo__rotulo" for="telefone">Telefone</label>
+              <label class="campo__rotulo" for="telefone">Telefone:</label>
               <input class="campo__entrada" type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(00) 0 0000-0000"
                 aria-describedby="telefone-erro" required />
               <p class="campo__erro" id="telefone-erro" hidden></p>
@@ -168,7 +169,6 @@
       </aside>
     </div>
 
-    <script src="js/script.js"></script>
     <script src="js/validacao.js"></script>
   </body>
 </html>

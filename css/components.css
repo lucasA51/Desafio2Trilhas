@@ -63,6 +63,8 @@
   align-items: center;
   justify-content: center;
   min-width: 120px;
+  transition: all 0.3s ease;
+
   /* No Figma a borda fica por dentro do botão, por isso o -1px */
   padding: calc(var(--spacing-3) - 1px) calc(var(--spacing-6) - 1px);
   border: 1px solid transparent;
@@ -71,6 +73,10 @@
   line-height: var(--leading-normal);
   text-align: center;
   cursor: pointer;
+}
+
+.botao:hover {
+    transform: scale(1.05);
 }
 
 .botao--primario {
