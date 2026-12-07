@@ -38,5 +38,5 @@ Nos próximos passos entram `css/form.css` (campos do formulário) e `js/validac
 
 ## Dupla
 
-- _Nome_ ([@usuario](https://github.com/))
-- _Nome_ ([@usuario](https://github.com/))
+- _Lucas_ ([@lucasA51](https://github.com/lucasA51))
+- _Rafaella_ ([@R4FF4ELL4SM](https://github.com/R4FF4ELL4SM))
